@@ -6,7 +6,7 @@
 
 **PostgreSQL · RabbitMQ · Durable steps · Tenant-aware scheduling · Chaos experiments**
 
-[Start locally](#quickstart) · [Explore the architecture](#architecture) · [See the evidence](#measured-results) · [Replay the experiments](#reproduce-the-experiments) · [Read the guarantees](#guarantees--boundaries)
+[Read the design blog](https://dev-notekeep.vercel.app/designing-for-1-million-ai-agent-tasks) · [Start locally](#quickstart) · [Explore the architecture](#architecture) · [See the evidence](#measured-results) · [Replay the experiments](#reproduce-the-experiments) · [Read the guarantees](#guarantees--boundaries)
 
 ![Animated architecture showing the path from API through PostgreSQL, scheduler, RabbitMQ, workers, and a mock provider. A recovery path shows lease expiry, a new generation, checkpoints, and deduplicated mock effects.](docs/media/architecture.gif)
 
@@ -24,6 +24,8 @@
 An agent may run for seconds or minutes. During that time, its worker can die, a message can arrive twice, a lease can expire while an old worker is still alive, or an external service can commit an action while its response is lost.
 
 Crashproof turns those failure boundaries into a runnable local system. Submit a synthetic multi-step workflow, follow its progress, terminate a worker, and inspect the records left behind. The database is authoritative; the queue is a dispatch mechanism; a mock provider gives effects stable operation IDs.
+
+📖 **Read the full design walkthrough:** [Designing for 1 Million AI Agent Tasks](https://dev-notekeep.vercel.app/designing-for-1-million-ai-agent-tasks).
 
 **Why one million?** It averages about **11.6 arrivals/second**. That arithmetic does not prove a system can sustain the workload: execution time, concurrency, retries, provider capacity, and durable writes all matter.
 
