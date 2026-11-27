@@ -1,0 +1,57 @@
+{
+  "scenario": "payment",
+  "accepted": 1,
+  "statuses": {
+    "SUCCEEDED": 1
+  },
+  "incomplete": 0,
+  "conflicting_terminal_event_runs": 0,
+  "provider_effects": 1,
+  "confirmed_effects": 1,
+  "expired_leases": 1,
+  "submission_seconds": 0.014,
+  "elapsed_seconds": 2.203,
+  "hardware": "macOS-26.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "worker_processes": 1,
+  "timeline_first_run": [
+    {
+      "at": 1795589319.36009,
+      "kind": "accepted",
+      "detail": ""
+    },
+    {
+      "at": 1795589319.412528,
+      "kind": "claimed",
+      "detail": "{\"generation\": 1, \"pid\": 12013}"
+    },
+    {
+      "at": 1795589319.416955,
+      "kind": "checkpoint",
+      "detail": "1"
+    },
+    {
+      "at": 1795589321.499109,
+      "kind": "lease_expired",
+      "detail": "QUEUED"
+    },
+    {
+      "at": 1795589321.49968,
+      "kind": "claimed",
+      "detail": "{\"generation\": 2, \"pid\": 12014}"
+    },
+    {
+      "at": 1795589321.5116642,
+      "kind": "checkpoint",
+      "detail": "2"
+    },
+    {
+      "at": 1795589321.5121212,
+      "kind": "completed",
+      "detail": "3"
+    }
+  ],
+  "database": "SQLite WAL, local filesystem",
+  "notes": "Synthetic workload; process kill and lease recovery on one machine. No external broker or multi-host fault domain."
+}

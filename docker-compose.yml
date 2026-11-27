@@ -1,0 +1,55 @@
+services:
+  setup:
+    build: .
+    environment:
+      PLATFORM_DB: /data/platform.db
+    volumes: ["platform-data:/data"]
+    command: ["python", "-m", "platform_app", "tenant", "demo", "demo-token", "--concurrency", "4"]
+    restart: "no"
+  api:
+    build: .
+    environment:
+      PLATFORM_DB: /data/platform.db
+      HOST: 0.0.0.0
+      WORKERS: "0"
+    volumes: ["platform-data:/data"]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+  worker:
+    build: .
+    command: ["python", "-m", "platform_app", "worker"]
+    environment:
+      PLATFORM_DB: /data/platform.db
+      PROVIDER_URL: http://provider:8090
+    volumes: ["platform-data:/data"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+      provider: {condition: service_started}
+    restart: unless-stopped
+  provider:
+    build: .
+    command: ["python", "-m", "platform_app.provider"]
+    environment:
+      PROVIDER_DB: /provider/provider.db
+      PROVIDER_HOST: 0.0.0.0
+    volumes: ["provider-data:/provider"]
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.2.1
+    volumes: ["./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: local-demo-only
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [prometheus]
+volumes:
+  platform-data:
+  provider-data:

@@ -1,0 +1,158 @@
+{
+  "load": {
+    "requested": 100,
+    "accepted": 100,
+    "submission_errors": 0,
+    "sample_errors": [],
+    "submission_seconds": 0.53,
+    "submission_per_second": 189.57,
+    "elapsed_seconds": 12.91,
+    "terminal": {
+      "SUCCEEDED": 100
+    },
+    "pending": 0
+  },
+  "sustained": {
+    "scenario": "sustained_http_synthetic",
+    "run_id": "bb0b4237eeac46ba9b75eba5f5660c50",
+    "target_rate_per_second": 2.0,
+    "target_duration_seconds": 3.0,
+    "target_iterations": 6,
+    "dropped_iterations": 0,
+    "accepted": 6,
+    "submission_errors": 0,
+    "sample_errors": [],
+    "submission_elapsed_seconds": 2.537,
+    "total_elapsed_seconds": 3.442,
+    "api_latency_ms": {
+      "p50": 24.84,
+      "p95": 31.65,
+      "p99": 31.65
+    },
+    "terminal": {
+      "SUCCEEDED": 6
+    },
+    "pending": 0,
+    "machine": "macOS-26.5-arm64-arm-64bit",
+    "python": "3.9.6",
+    "git_commit": null,
+    "load_generator_shared_machine": "not automatically determined"
+  },
+  "scenario": "postgres_rabbit_worker_crash_and_lost_provider_response",
+  "status": "SUCCEEDED",
+  "attempt": 3,
+  "provider_effects": 1,
+  "recovered": 1,
+  "claims": 3,
+  "elapsed_seconds": 26.233,
+  "events": [
+    {
+      "id": 42,
+      "created": "2026-11-25T07:21:31.564305+00:00",
+      "kind": "accepted",
+      "detail": {}
+    },
+    {
+      "id": 43,
+      "created": "2026-11-25T07:21:31.569148+00:00",
+      "kind": "dispatched",
+      "detail": {
+        "generation": 1
+      }
+    },
+    {
+      "id": 95,
+      "created": "2026-11-25T07:21:32.560692+00:00",
+      "kind": "claimed",
+      "detail": {
+        "pid": 23923,
+        "attempt": 1,
+        "generation": 1
+      }
+    },
+    {
+      "id": 104,
+      "created": "2026-11-25T07:21:32.680970+00:00",
+      "kind": "checkpoint",
+      "detail": {
+        "step": 1
+      }
+    },
+    {
+      "id": 105,
+      "created": "2026-11-25T07:21:34.923381+00:00",
+      "kind": "recovered",
+      "detail": {
+        "status": "QUEUED"
+      }
+    },
+    {
+      "id": 106,
+      "created": "2026-11-25T07:21:34.961658+00:00",
+      "kind": "dispatched",
+      "detail": {
+        "generation": 2
+      }
+    },
+    {
+      "id": 107,
+      "created": "2026-11-25T07:21:35.195192+00:00",
+      "kind": "claimed",
+      "detail": {
+        "pid": 23921,
+        "attempt": 2,
+        "generation": 2
+      }
+    },
+    {
+      "id": 108,
+      "created": "2026-11-25T07:21:40.219762+00:00",
+      "kind": "checkpoint",
+      "detail": {
+        "step": 2
+      }
+    },
+    {
+      "id": 109,
+      "created": "2026-11-25T07:21:40.250328+00:00",
+      "kind": "attempt_failed",
+      "detail": {
+        "status": "QUEUED"
+      }
+    },
+    {
+      "id": 110,
+      "created": "2026-11-25T07:21:40.684792+00:00",
+      "kind": "dispatched",
+      "detail": {
+        "generation": 3
+      }
+    },
+    {
+      "id": 111,
+      "created": "2026-11-25T07:21:40.837807+00:00",
+      "kind": "claimed",
+      "detail": {
+        "pid": 23921,
+        "attempt": 3,
+        "generation": 3
+      }
+    },
+    {
+      "id": 112,
+      "created": "2026-11-25T07:21:40.864255+00:00",
+      "kind": "checkpoint",
+      "detail": {
+        "step": 3
+      }
+    },
+    {
+      "id": 113,
+      "created": "2026-11-25T07:21:40.871978+00:00",
+      "kind": "completed",
+      "detail": {
+        "step": 3
+      }
+    }
+  ]
+}

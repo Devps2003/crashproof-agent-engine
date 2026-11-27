@@ -1,0 +1,38 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: crashproof
+          POSTGRES_PASSWORD: crashproof
+          POSTGRES_DB: crashproof
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U crashproof"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      rabbitmq:
+        image: rabbitmq:3.13
+        ports: ['5672:5672']
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 10s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Unit and database tests
+        env:
+          TEST_DATABASE_URL: postgresql://crashproof:crashproof@localhost:5432/crashproof
+        run: python -m unittest discover -s tests -v
+      - name: Process and broker integration test
+        env:
+          DATABASE_URL: postgresql://crashproof:crashproof@localhost:5432/crashproof
+          QUEUE_URL: amqp://guest:guest@localhost:5672/%2F
+        run: python experiments/distributed_e2e.py --load 20
+      - run: docker compose -f compose.distributed.yml config --quiet

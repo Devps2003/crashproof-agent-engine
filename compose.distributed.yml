@@ -1,0 +1,94 @@
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile.distributed
+  environment: &app-env
+    DATABASE_URL: ${DATABASE_URL:-postgresql://crashproof:crashproof@postgres:5432/crashproof}
+    QUEUE_URL: ${QUEUE_URL:-amqp://crashproof:crashproof@rabbitmq:5672/%2F}
+    PROVIDER_URL: ${PROVIDER_URL:-http://provider:8090}
+    HOST: 0.0.0.0
+    LEASE_SECONDS: ${LEASE_SECONDS:-15}
+    QUEUE_NAME: ${QUEUE_NAME:-crashproof.dispatch}
+    MAX_QUEUE: ${MAX_QUEUE:-10000}
+    PROVIDER_EFFECT_PATH: ${PROVIDER_EFFECT_PATH:-/effects}
+    PROVIDER_IDEMPOTENCY_HEADER: ${PROVIDER_IDEMPOTENCY_HEADER:-Idempotency-Key}
+    PROVIDER_BEARER_TOKEN: ${PROVIDER_BEARER_TOKEN:-}
+  depends_on:
+    setup: {condition: service_completed_successfully}
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: crashproof
+      POSTGRES_PASSWORD: crashproof
+      POSTGRES_DB: crashproof
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crashproof"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: crashproof
+      RABBITMQ_DEFAULT_PASS: crashproof
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  setup:
+    build:
+      context: .
+      dockerfile: Dockerfile.distributed
+    environment: *app-env
+    command: ["sh", "-c", "python -m distributed init && python -m distributed tenant demo demo-token --concurrency 4"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *app
+    command: ["python", "-m", "distributed", "api"]
+    ports: ["127.0.0.1:8080:8080"]
+  scheduler:
+    <<: *app
+    command: ["python", "-m", "distributed", "scheduler"]
+    restart: unless-stopped
+  reaper:
+    <<: *app
+    command: ["python", "-m", "distributed", "reaper"]
+    restart: unless-stopped
+  relay:
+    <<: *app
+    command: ["python", "-m", "distributed", "relay"]
+    restart: unless-stopped
+  worker:
+    <<: *app
+    command: ["python", "-m", "distributed", "worker"]
+    restart: unless-stopped
+  provider:
+    <<: *app
+    command: ["python", "-m", "platform_app.provider"]
+    environment:
+      PROVIDER_HOST: 0.0.0.0
+      PROVIDER_DB: /provider/provider.db
+      PROVIDER_DROP_FIRST_RESPONSE: ${PROVIDER_DROP_FIRST_RESPONSE:-0}
+    volumes: ["provider-data:/provider"]
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.2.1
+    volumes: ["./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: local-demo-only
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  pg-data:
+  provider-data:

@@ -1,0 +1,26 @@
+{
+  "scenario": "sustained_http_synthetic",
+  "run_id": "c463c19b8345494bb7239268730951ac",
+  "target_rate_per_second": 12.0,
+  "target_duration_seconds": 30.0,
+  "target_iterations": 360,
+  "dropped_iterations": 0,
+  "accepted": 360,
+  "submission_errors": 0,
+  "sample_errors": [],
+  "submission_elapsed_seconds": 29.934,
+  "total_elapsed_seconds": 31.832,
+  "api_latency_ms": {
+    "p50": 11.46,
+    "p95": 20.02,
+    "p99": 39.36
+  },
+  "terminal": {
+    "SUCCEEDED": 360
+  },
+  "pending": 0,
+  "machine": "macOS-26.5-arm64-arm-64bit",
+  "python": "3.9.6",
+  "git_commit": null,
+  "load_generator_shared_machine": "not automatically determined"
+}

@@ -1,0 +1,12 @@
+{
+  "scenario": "postgres_weighted_vs_fifo_dispatch_order",
+  "tenants": 10000,
+  "noisy_backlog": 1000,
+  "dispatches": 100,
+  "weighted_small_tenant_dispatches": 99,
+  "fifo_small_tenant_dispatches_from_arrival_order": 0,
+  "seed_seconds": 0.354,
+  "scheduler_seconds": 4.322,
+  "hardware": "macOS-26.5-arm64-arm-64bit",
+  "notes": "Synthetic equal-cost dispatch order only; FIFO is calculated from the inserted arrival order, not a second engine. No worker execution, latency percentile, or production fairness claim."
+}

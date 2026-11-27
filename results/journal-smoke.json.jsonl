@@ -1,0 +1,6 @@
+{"kind": "accepted", "run_id": "a9dfd34ec39a4987aca00c27acb0fa64", "id": "run_c8857f110a014597aba18111e5e8576c", "iteration": 0, "latency_ms": 23.644082999999995}
+{"kind": "accepted", "run_id": "a9dfd34ec39a4987aca00c27acb0fa64", "id": "run_5878644c105345adb98a9216f5393dce", "iteration": 1, "latency_ms": 19.823666999999933}
+{"kind": "accepted", "run_id": "a9dfd34ec39a4987aca00c27acb0fa64", "id": "run_245cb73ae72c4aa591b77acff885338b", "iteration": 2, "latency_ms": 20.854957999999925}
+{"kind": "accepted", "run_id": "a9dfd34ec39a4987aca00c27acb0fa64", "id": "run_9418e651202144daa83f565c854f41b8", "iteration": 3, "latency_ms": 18.565542000000157}
+{"kind": "accepted", "run_id": "a9dfd34ec39a4987aca00c27acb0fa64", "id": "run_696e2e0cbe4043a2b647ab71beabcc58", "iteration": 4, "latency_ms": 16.96654200000003}
+{"kind": "accepted", "run_id": "a9dfd34ec39a4987aca00c27acb0fa64", "id": "run_d4c4457919c845d0a9f098b18f9bedc8", "iteration": 5, "latency_ms": 23.513332999999914}

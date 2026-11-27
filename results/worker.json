@@ -1,0 +1,132 @@
+{
+  "scenario": "worker",
+  "accepted": 10000,
+  "statuses": {
+    "SUCCEEDED": 10000
+  },
+  "incomplete": 0,
+  "conflicting_terminal_event_runs": 0,
+  "provider_effects": 10000,
+  "confirmed_effects": 10000,
+  "expired_leases": 1,
+  "submission_seconds": 48.147,
+  "elapsed_seconds": 104.888,
+  "hardware": "macOS-26.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "worker_processes": 4,
+  "timeline_first_run": [
+    {
+      "at": 1795589388.967863,
+      "kind": "accepted",
+      "detail": ""
+    },
+    {
+      "at": 1795589437.218679,
+      "kind": "claimed",
+      "detail": "{\"generation\": 1, \"pid\": 12175}"
+    },
+    {
+      "at": 1795589437.4287639,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589437.640356,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589437.848425,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589438.055573,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589438.262301,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589438.473713,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589438.6808288,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589438.8895302,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589439.097025,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589439.304033,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589439.514369,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589439.725714,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589439.933517,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589440.144994,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589440.229401,
+      "kind": "checkpoint",
+      "detail": "0"
+    },
+    {
+      "at": 1795589440.2370298,
+      "kind": "checkpoint",
+      "detail": "1"
+    },
+    {
+      "at": 1795589442.2369092,
+      "kind": "lease_expired",
+      "detail": "QUEUED"
+    },
+    {
+      "at": 1795589442.239054,
+      "kind": "claimed",
+      "detail": "{\"generation\": 2, \"pid\": 12181}"
+    },
+    {
+      "at": 1795589442.245409,
+      "kind": "checkpoint",
+      "detail": "2"
+    },
+    {
+      "at": 1795589442.24766,
+      "kind": "completed",
+      "detail": "3"
+    }
+  ],
+  "database": "SQLite WAL, local filesystem",
+  "notes": "Synthetic workload; process kill and lease recovery on one machine. No external broker or multi-host fault domain."
+}
