@@ -1,0 +1,14 @@
+{
+  "scenario": "interrupted_synthetic_soak",
+  "run_id": "b81886afa7094046bce718491ac727da",
+  "target_arrival_rate_per_second": 12,
+  "target_duration_seconds": 86400,
+  "journal_acknowledged_submissions": 385197,
+  "database_runs": 385198,
+  "database_succeeded": 385187,
+  "database_timed_out": 11,
+  "first_run_created_utc": "2026-11-25T08:03:28.911354Z",
+  "last_run_created_utc": "2026-11-25T19:18:07.752531Z",
+  "database_audit_date": "2026-11-28",
+  "notes": "Interrupted before planned completion and before the benchmark's terminal-state audit. Counts are from the submission journal and a later PostgreSQL query by idempotency-key prefix. The one-run discrepancy, eleven timeouts and interruption cause are unresolved. Timestamp span does not establish uninterrupted load or a sustained completion rate."
+}
