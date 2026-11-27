@@ -27,6 +27,8 @@ Crashproof turns those failure boundaries into a runnable local system. Submit a
 
 📖 **Read the full design walkthrough:** [Designing for 1 Million AI Agent Tasks](https://dev-notekeep.vercel.app/designing-for-1-million-ai-agent-tasks).
 
+[![Article preview: Designing for 1 Million AI Agent Tasks a Day](https://dev-notekeep.vercel.app/og/designing-for-1-million-ai-agent-tasks.png)](https://dev-notekeep.vercel.app/designing-for-1-million-ai-agent-tasks)
+
 **Why one million?** It averages about **11.6 arrivals/second**. That arithmetic does not prove a system can sustain the workload: execution time, concurrency, retries, provider capacity, and durable writes all matter.
 
 ## At a glance
